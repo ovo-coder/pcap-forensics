@@ -12,7 +12,7 @@ different. Both are given.
 
 | # | Finding | Base | Environmental | Status |
 |---|---|---:|---:|---|
-| 1 | Router admin credential transmitted in cleartext | 7.4 | 5.9 | Remediated |
+| 1 | Router admin credential transmitted in cleartext | 7.4 | 5.9 | Mitigated — no config fix exists |
 | 2 | UPnP/SSDP unauthenticated by design | 6.5 | 4.3 | Accepted risk |
 | 3 | SSDP announcement loop from one device | n/a | n/a | Open |
 | 4 | Sustained ANY-type DNS queries — unexplained | n/a | n/a | Open question |
@@ -98,8 +98,8 @@ Applied, in this order:
 1. **Rotated the router admin password.** This is first because the old one must
    be assumed captured — it is sitting in a file on disk in cleartext regardless
    of what was published.
-2. **Enabled HTTPS for the router administrative interface** and confirmed the
-   HTTP login endpoint now redirects rather than accepting a POST.
+2. **Attempted to enable HTTPS** — see the correction below. This step is not
+   possible on this hardware; the router has no TLS listener at all.
 3. **Disabled remote/WAN administration.** It was off; verified off. Admin access
    is LAN-only.
 4. **Disabled WPS.** WPS PIN is an 8-digit brute force with a well-known
@@ -110,11 +110,42 @@ Applied, in this order:
    artefacts an attacker would leave. None found, which is consistent with no
    prior compromise.
 
-**Not yet done, and worth naming:** the router is consumer-grade and its admin
-UI is still reachable from any LAN device. Proper segmentation — admin interface
-on an isolated VLAN, or a management ACL limited to one address — is the correct
-control and is not available on this hardware. That is recorded as residual risk
-rather than quietly dropped.
+**Correction, made after remediation was attempted.** Step 2 above assumed the
+router offered an HTTPS admin interface. It does not. Checking directly:
+
+```
+$ curl -s -o /dev/null -w "%{http_code}" http://192.168.0.1    # 200
+$ curl -s -o /dev/null -w "%{http_code}" https://192.168.0.1   # 000
+$ (exec 3<>/dev/tcp/192.168.0.1/443)                           # Connection refused
+```
+
+TCP 443 is closed. The device is a Tenda router whose web server identifies itself
+as `Http Server` and which redirects `/` → `/main.html` → `/login.html`, all over
+plain HTTP, with no TLS listener to redirect to. So there is no setting to turn on.
+
+That changes the finding materially, and in an honest direction: this is closer to
+the **insecure-by-design** class than to the misconfiguration class. The base score
+stays 7.4 — the credential is exposed either way. What changes is the remediation:
+there is no configuration fix, only compensating controls.
+
+Compensating controls applied:
+
+- The router password is a long unique passphrase, **not reused anywhere else**,
+  so a captured credential is not a skeleton key.
+- No remote or WAN administration, verified off.
+- The admin page is never opened over a network I do not control. On public Wi-Fi,
+  an HTTP admin session to a private address is a credential handed to whoever is
+  on that network.
+- The client that re-authenticated 189 times in 41 minutes has been stopped —
+  whatever was driving the loop no longer sends the password on a timer.
+
+**This is what a real engagement looks like.** I wrote a remediation step, it
+turned out to be unavailable on the hardware, and the correct response was to say
+so and document the compensating controls rather than leave a fix on the page that
+nobody applied. The residual risk is a delivery mechanism I do not control: any
+device that can ARP-spoof this LAN can still capture the credential. Segmentation
+(admin interface on an isolated VLAN, or management restricted to one address) is
+the right control and this hardware does not offer it.
 
 ### Why "Medium environmental" and not High
 

@@ -67,11 +67,19 @@ Base is what a scanner would print. Environmental is what the risk actually was.
 Both are in [`04-findings.md`](analysis/04-findings.md) with the argument for
 each.
 
-Remediated: password rotated, HTTPS enforced on the admin UI, WAN administration
-verified off, WPS disabled, checked for rogue port forwards and unknown DHCP
-reservations. Residual risk — the admin interface is still reachable from any LAN
-device, because consumer hardware does not offer management VLANs — is recorded
-rather than quietly dropped.
+Remediated as far as the hardware allows, which is less far than I first wrote.
+**The router has no HTTPS admin interface at all** — TCP 443 refuses connections,
+the web UI is plain HTTP end to end. So there was no setting to turn on, and this
+is closer to insecure-by-design than to a misconfiguration.
+
+What was done instead: password rotated to a unique passphrase not reused
+anywhere, WAN administration verified off, WPS disabled, rogue port forwards and
+unknown DHCP reservations checked and none found, and the client that kept
+re-authenticating on a timer stopped.
+
+What remains: any device that can ARP-spoof this LAN can still capture the
+credential on the next login. Segmentation is the right control and consumer
+hardware does not offer it. Recorded, not dropped.
 
 ---
 
