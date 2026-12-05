@@ -1,0 +1,175 @@
+{
+  "summary": {
+    "packets": 148537,
+    "bytes": 111602721,
+    "duration_seconds": 2475.2,
+    "started_utc": "2025-12-23T15:54:04Z",
+    "ended_utc": "2025-12-23T16:35:19Z",
+    "packets_per_second": 60.01
+  },
+  "protocols": {
+    "IPv4": 146443,
+    "TCP": 122048,
+    "UDP": 24018,
+    "IPv6": 569,
+    "DNS": 1678,
+    "ARP": 1525
+  },
+  "host_profile": {
+    "distinct_ip_addresses": 149,
+    "private_packet_counts_desc": [
+      128539,
+      19828,
+      16607,
+      4794,
+      301,
+      121,
+      68,
+      33,
+      28,
+      13
+    ],
+    "public_packet_counts_desc": [
+      30071,
+      27248,
+      9046,
+      6637,
+      2956,
+      2551,
+      2082,
+      1950,
+      1912,
+      1636
+    ]
+  },
+  "tcp_destination_ports_top": [
+    {
+      "port": 52756,
+      "packets": 15346
+    },
+    {
+      "port": 52750,
+      "packets": 14271
+    },
+    {
+      "port": 52766,
+      "packets": 12163
+    },
+    {
+      "port": 52768,
+      "packets": 10509
+    },
+    {
+      "port": 443,
+      "packets": 10092
+    },
+    {
+      "port": 80,
+      "packets": 7179
+    },
+    {
+      "port": 63170,
+      "packets": 2240
+    },
+    {
+      "port": 20053,
+      "packets": 2092
+    },
+    {
+      "port": 53390,
+      "packets": 1501
+    },
+    {
+      "port": 61286,
+      "packets": 1245
+    },
+    {
+      "port": 55973,
+      "packets": 792
+    },
+    {
+      "port": 51664,
+      "packets": 608
+    }
+  ],
+  "udp_destination_ports_top": [
+    {
+      "port": 1900,
+      "packets": 17196
+    },
+    {
+      "port": 56732,
+      "packets": 1159
+    },
+    {
+      "port": 6701,
+      "packets": 904
+    },
+    {
+      "port": 57222,
+      "packets": 716
+    },
+    {
+      "port": 5353,
+      "packets": 676
+    },
+    {
+      "port": 53,
+      "packets": 501
+    },
+    {
+      "port": 10781,
+      "packets": 478
+    },
+    {
+      "port": 443,
+      "packets": 191
+    }
+  ],
+  "dns_query_types": {
+    "A": 689,
+    "PTR": 233,
+    "AAAA": 227,
+    "ANY": 102,
+    "HTTPS": 88,
+    "SRV": 6
+  },
+  "busiest_minutes_packet_counts": [
+    65024,
+    16428,
+    7341,
+    6988,
+    4952
+  ],
+  "redaction": {
+    "applied": true,
+    "removed": [
+      "all IP addresses",
+      "all MAC addresses",
+      "all hostnames (mDNS, DHCP, NetBIOS, TLS SNI)",
+      "all DNS query names",
+      "all packet payloads",
+      "all credential values"
+    ],
+    "note": "This summary is generated from a real capture and contains counts only. The capture itself is not distributed."
+  },
+  "findings": {
+    "cleartext_cred_events": 189,
+    "cleartext_cred_classes": {
+      "password form field": 185,
+      "pwd form field": 4
+    },
+    "http_login_posts": 3,
+    "http_request_packets": 317,
+    "https_packets": 24665,
+    "http_to_gateway": 189,
+    "ssdp_notify": 16993,
+    "ssdp_search": 203,
+    "mdns_packets": 674,
+    "arp_frames": 1525,
+    "tcp_syn": 30390,
+    "tcp_rst": 357,
+    "high_connection_churn_peers": 2,
+    "non_private_peer_exceeding_gateway": 3
+  }
+}

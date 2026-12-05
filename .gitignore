@@ -1,0 +1,38 @@
+# Capture files are the whole point of not committing them.
+# This repository ships analysis. The pcap stays on disk.
+*.pcap
+*.pcapng
+*.pcap.gz
+*.cap
+*.erf
+*.snoop
+
+# Exported packet dissections — these carry payloads and IPs by default.
+dissections/
+export.txt
+*.dissection.txt
+
+# Wireshark / tshark scratch
+*.pdml
+*.psml
+*.raw.json
+
+# Anything a tool wrote that has not been through the leak check
+/tmp/
+scratch/
+*.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.swp
